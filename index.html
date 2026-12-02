@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Manuella ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffe6ee, #ffd1e0, #fff0f5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: #5c1a33;
+    }
+
+    /* Corações de fundo */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 64, 129, 0.28);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(25deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Cartão principal */
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 2px solid #ff9ebb;
+      border-radius: 28px;
+      padding: 36px 28px;
+      max-width: 440px;
+      width: 92%;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(214, 51, 108, 0.18);
+    }
+
+    /* Coração sendo desenhado */
+    .heart-svg {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 14px;
+      display: block;
+    }
+
+    .heart-path {
+      fill: rgba(255, 51, 102, 0);
+      stroke: #ff2e63;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+      animation: drawHeart 2.2s ease forwards, fillHeart 0.8s ease 2s forwards, pulse 1.6s ease-in-out 2.8s infinite;
+      transform-origin: center;
+    }
+
+    @keyframes drawHeart {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes fillHeart {
+      to {
+        fill: #ff2e63;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.08);
+      }
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      color: #c9184a;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #6d213c;
+      margin-bottom: 24px;
+    }
+
+    .proposal-box {
+      background: #fff5f8;
+      border-radius: 20px;
+      padding: 20px 14px 28px;
+      border: 1px dashed #ff85a1;
+      position: relative;
+      min-height: 155px;
+    }
+
+    .question {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #a4133c;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #btn-sim {
+      background: linear-gradient(135deg, #ff2e63, #ff5c8a);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(255, 46, 99, 0.35);
+    }
+
+    #btn-sim:hover {
+      transform: scale(1.07);
+    }
+
+    #btn-nao {
+      background: #f1f3f5;
+      color: #495057;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      position: relative;
+      z-index: 5;
+    }
+
+    .celebration {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .celebration h2 {
+      color: #c9184a;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .celebration p {
+      color: #5c1a33;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-hearts" id="bg-hearts"></div>
+
+  <main class="card">
+    <svg class="heart-svg" viewBox="0 0 100 100" aria-label="Coração animado">
+      <path
+        class="heart-path"
+        d="M50 86 C50 86 14 61 14 34 C14 21 24 12 36 12 C43 12 48 16 50 21 C52 16 57 12 64 12 C76 12 86 21 86 34 C86 61 50 86 50 86 Z"
+      />
+    </svg>
+
+    <h1>Oi Gatinhaa ❤️</h1>
+    <p class="subtitle">
+      Eu fiz esse presentinho especial só pra te lembrar que você escolheu me amar PRA SEMPRE.
+    </p>
+
+    <div class="proposal-box" id="proposal-box">
+      <div id="ask-area">
+        <p class="question">Quer casar comigo? 💍</p>
+        <div class="buttons">
+          <button id="btn-sim" type="button">Sim! 💖</button>
+          <button id="btn-nao" type="button">Não</button>
+        </div>
+      </div>
+
+      <div class="celebration" id="celebration">
+        <h2>Sabia que você ia dizer sim! 🥰</h2>
+        <p>
+          Essa Informação vai ser salva até o dia do casamento, se você disser não, esse presetinho vai te lembrar que você já aceitou faz tempo.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const bgHearts = document.getElementById("bg-hearts");
+    const heartSymbols = ["❤️", "💕", "💖", "💗", "💘"];
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "floating-heart";
+      heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (16 + Math.random() * 22) + "px";
+      const duration = 5 + Math.random() * 6;
+      heart.style.animationDuration = duration + "s";
+      bgHearts.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, duration * 1000);
+    }
+
+    for (let i = 0; i < 18; i++) {
+      setTimeout(createHeart, i * 250);
+    }
+    setInterval(createHeart, 450);
+
+    const btnNao = document.getElementById("btn-nao");
+    const btnSim = document.getElementById("btn-sim");
+    const askArea = document.getElementById("ask-area");
+    const celebration = document.getElementById("celebration");
+
+    function moveNoButton() {
+      const padding = 20;
+      const maxX = window.innerWidth - btnNao.offsetWidth - padding;
+      const maxY = window.innerHeight - btnNao.offsetHeight - padding;
+
+      const randomX = Math.max(padding, Math.random() * maxX);
+      const randomY = Math.max(padding, Math.random() * maxY);
+
+      btnNao.style.position = "fixed";
+      btnNao.style.left = randomX + "px";
+      btnNao.style.top = randomY + "px";
+    }
+
+    btnNao.addEventListener("mouseover", moveNoButton);
+    btnNao.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    }, { passive: false });
+    btnNao.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    btnSim.addEventListener("click", () => {
+      btnNao.style.display = "none";
+      askArea.style.display = "none";
+      celebration.style.display = "block";
+
+      for (let i = 0; i < 25; i++) {
+        setTimeout(createHeart, i * 70);
+      }
+    });
+  </script>
+</body>
+</html>
